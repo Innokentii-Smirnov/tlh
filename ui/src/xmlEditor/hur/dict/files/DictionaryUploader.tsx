@@ -1,4 +1,5 @@
 import { ChangeEvent, useRef } from 'react';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { FileLoader } from '../../../../forms/FileLoader';
 import { readDict } from './dictionaryFileManager';
@@ -6,6 +7,7 @@ import { readEnglishTranslations, englishTranslationsFileName } from
   '../../translations/files/englishTranslationsFileManager';
 import { readReferences, referencesFileName } from '../../references/files/referencesFileManager';
 import { readNumericIDs, numericIDsFileName } from '../../numericIDs/files/numericIDsFileManager';
+import { dictionaryConfigSelector } from '../../../../newStore';
 
 const uploadAdditionalFilesQuestion = 'Upload English translations, references, and stem numbers?';
 
@@ -23,10 +25,12 @@ export function DictionaryUploader({onUpload,
 }: IProps) {
   
   const {t} = useTranslation('common');
+  const dictionaryConfig = useSelector(dictionaryConfigSelector);
+  const {uploadAdditionalFilesWithTheHurrianDictionary} = dictionaryConfig;
   
   const onLoad = async (f: File) => {
       readDict(f).then(() => {
-        if (confirm(uploadAdditionalFilesQuestion)) {
+        if (uploadAdditionalFilesWithTheHurrianDictionary && confirm(uploadAdditionalFilesQuestion)) {
           if (fileInput.current) {
             fileInput.current.click();
           }

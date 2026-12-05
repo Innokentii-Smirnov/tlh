@@ -306,6 +306,7 @@
   "removeFromTheList": "Remove from the list",
   "showUnclearForms": "Show forms with unknown meaning and unclear part of speech in the dictionary",
   "showFragmentaryGrammaticalMorphemes": "Show fragmentary morphemes in the suffix dictionary",
+  "uploadAdditionalFilesWithTheHurrianDictionary": "Upload additional files together with the Hurrian dictionary",
   "alphabetizeFAsP": "Alphabetize ⟨f⟩ as ⟨p⟩",
   "alphabetizeVAsB": "Alphabetize ⟨v⟩ as ⟨b⟩",
   "alphabetizeIAsE": "Alphabetize ⟨i⟩ as ⟨e⟩",

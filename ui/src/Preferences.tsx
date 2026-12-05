@@ -61,6 +61,7 @@ export function Preferences(): JSX.Element {
   function onSubmit(newConfig: FormValues): void {
     const {updateAndNextNodeKeys, nextNodeKeys, updateAndPrevNodeKeys, prevNodeKeys, submitKeys,
            fragmInSuffixDict, showUnclearForms, showFragmentaryGrammaticalMorphemes,
+           uploadAdditionalFilesWithTheHurrianDictionary,
            alphabetizeFAsP, alphabetizeVAsB, alphabetizeIAsE, alphabetizeOAsU,
            alphabetizeVoicedConsonantsAsVoiceless,
            ignorePlene, mergeLabials,mergeMidAndHighVowels, ignoreVoice,
@@ -119,6 +120,7 @@ export function Preferences(): JSX.Element {
         fragmInSuffixDict,
         showUnclearForms,
         showFragmentaryGrammaticalMorphemes,
+        uploadAdditionalFilesWithTheHurrianDictionary,
       })
     );
 
