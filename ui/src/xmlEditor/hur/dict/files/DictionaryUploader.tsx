@@ -25,38 +25,42 @@ export function DictionaryUploader({onUpload,
   const {t} = useTranslation('common');
   
   const onLoad = async (f: File) => {
-      readDict(f).then(onUpload);
-      if (confirm(uploadAdditionalFilesQuestion)) {
-        if (fileInput.current) {
-          fileInput.current.click();
+      readDict(f).then(() => {
+        if (confirm(uploadAdditionalFilesQuestion)) {
+          if (fileInput.current) {
+            fileInput.current.click();
+          }
+        } else {
+          onUpload();
         }
-      }
+      });
   };
 
   const fileInput = useRef<HTMLInputElement | null>(null);
 
-  function handleAdditionalFiles(event: ChangeEvent<HTMLInputElement>): void {
+  async function handleAdditionalFiles(event: ChangeEvent<HTMLInputElement>): Promise<void> {
     if (event.target.files) {
       for (const file of event.target.files) {
         switch(file.name) {
           case englishTranslationsFileName:
-            readEnglishTranslations(file).then(
+            await readEnglishTranslations(file).then(
               () => onEnglishTranslationsUpload?.()
             );
             break;
           case numericIDsFileName:
-            readNumericIDs(file).then(
+            await readNumericIDs(file).then(
               () => onNumericIDsUpload?.()
             );
             break;
           case referencesFileName:
-            readReferences(file).then(
+            await readReferences(file).then(
               () => onReferencesUpload?.()
             );
             break;
         }
       }
     }
+    onUpload();
   }
   
   return (<>
