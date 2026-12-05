@@ -167,6 +167,11 @@ export function DictionaryViewer({entries, setDictionary, initialEnglishTranslat
     });
   };
 
+  const simpleOnReferencesUpload = () => {
+    const globalReferences = getGlobalReferences();
+    setReferences(() => globalReferences);
+  };
+
   const onNumericIDsUpload = () => {
     const globalNumericIDs = getGlobalNumericIDs();
     setNumericIDs(() => globalNumericIDs);
@@ -295,7 +300,7 @@ export function DictionaryViewer({entries, setDictionary, initialEnglishTranslat
             });
           }}
             onEnglishTranslationsUpload={onEnglishTranslationsUpload}
-            onReferencesUpload={onReferencesUpload}
+            onReferencesUpload={simpleOnReferencesUpload}
             onNumericIDsUpload={onNumericIDsUpload}
           />
           <EnglishTranslationsUploader onUpload={onEnglishTranslationsUpload}/>
