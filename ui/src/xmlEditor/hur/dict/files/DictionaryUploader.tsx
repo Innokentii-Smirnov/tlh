@@ -1,20 +1,67 @@
+import { ChangeEvent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileLoader } from '../../../../forms/FileLoader';
 import { readDict } from './dictionaryFileManager';
+import { readEnglishTranslations, englishTranslationsFileName } from
+  '../../translations/files/englishTranslationsFileManager';
+import { readReferences, referencesFileName } from '../../references/files/referencesFileManager';
+import { readNumericIDs, numericIDsFileName } from '../../numericIDs/files/numericIDsFileManager';
+
+const uploadAdditionalFilesQuestion = 'Upload English translations, references, and stem numbers?';
 
 interface IProps {
   onUpload: () => void;
+  onEnglishTranslationsUpload?: () => void;
+  onReferencesUpload?: () => void;
+  onNumericIDsUpload?: () => void;
 }
 
-export function DictionaryUploader({onUpload}: IProps) {
+export function DictionaryUploader({onUpload,
+  onEnglishTranslationsUpload,
+  onReferencesUpload,
+  onNumericIDsUpload,
+}: IProps) {
   
   const {t} = useTranslation('common');
   
   const onLoad = async (f: File) => {
-      return readDict(f).then(onUpload);
+      readDict(f).then(onUpload);
+      if (confirm(uploadAdditionalFilesQuestion)) {
+        if (fileInput.current) {
+          fileInput.current.click();
+        }
+      }
   };
+
+  const fileInput = useRef<HTMLInputElement | null>(null);
+
+  function handleAdditionalFiles(event: ChangeEvent<HTMLInputElement>): void {
+    if (event.target.files) {
+      for (const file of event.target.files) {
+        switch(file.name) {
+          case englishTranslationsFileName:
+            readEnglishTranslations(file).then(
+              () => onEnglishTranslationsUpload?.()
+            );
+            break;
+          case numericIDsFileName:
+            readNumericIDs(file).then(
+              () => onNumericIDsUpload?.()
+            );
+            break;
+          case referencesFileName:
+            readReferences(file).then(
+              () => onReferencesUpload?.()
+            );
+            break;
+        }
+      }
+    }
+  }
   
-  return (
+  return (<>
     <FileLoader accept="application/JSON" onLoad={onLoad} text={t('uploadDictionary')}/>
-  );
+
+    <input type="file" onChange={handleAdditionalFiles} accept="application/JSON" ref={fileInput} hidden multiple/>
+  </>);
 }

@@ -1,11 +1,13 @@
 import { getNumericIDs, setNumericIDs } from '../numericIDs';
 import { makeDownload } from '../../../../downloadHelper';
 
+export const numericIDsFileName = 'Stems.json';
+
 export function downloadNumericIDs() {
   const numericIDs = getNumericIDs();
   const obj = {numericIDs};
   const jsonText = JSON.stringify(obj, undefined, '\t');
-  makeDownload(jsonText, 'Stems.json');
+  makeDownload(jsonText, numericIDsFileName);
 }
 
 export async function readNumericIDs(file: File) {

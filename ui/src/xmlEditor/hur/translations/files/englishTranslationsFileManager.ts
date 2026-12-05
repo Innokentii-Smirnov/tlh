@@ -1,11 +1,13 @@
 import { getEnglishTranslations, setEnglishTranslations } from '../../translations/englishTranslations';
 import { makeDownload } from '../../../../downloadHelper';
 
+export const englishTranslationsFileName = 'EnglishTranslations.json';
+
 export function downloadEnglishTranslations() {
   const englishTranslations = getEnglishTranslations();
   const obj = {englishTranslations};
   const jsonText = JSON.stringify(obj, undefined, '\t');
-  makeDownload(jsonText, 'EnglishTranslations.json');
+  makeDownload(jsonText, englishTranslationsFileName);
 }
 
 export async function readEnglishTranslations(file: File) {

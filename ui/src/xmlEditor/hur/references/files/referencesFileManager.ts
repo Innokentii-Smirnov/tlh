@@ -1,11 +1,13 @@
 import { getReferences, setReferences } from '../../references/references';
 import { makeDownload } from '../../../../downloadHelper';
 
+export const referencesFileName = 'References.json';
+
 export function downloadReferences() {
   const references = getReferences();
   const obj = {references};
   const jsonText = JSON.stringify(obj, undefined, '\t');
-  makeDownload(jsonText, 'References.json');
+  makeDownload(jsonText, referencesFileName);
 }
 
 export async function readReferences(file: File) {

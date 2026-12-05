@@ -153,6 +153,24 @@ export function DictionaryViewer({entries, setDictionary, initialEnglishTranslat
   const stemObjects = stems.map(repr => new Stem(repr));
 
   const matchingStems = selectMatching(stemObjects, stemQuery, currentLookupConfig);
+
+  const onEnglishTranslationsUpload = () => {
+    const globalEnglishTranslations = getGlobalEnglishTranslations();
+    setEnglishTranslations(globalEnglishTranslations);
+  };
+
+  const onReferencesUpload = () => {
+    const globalReferences = getGlobalReferences();
+    setState(state => {
+      const newReferences = aggregateReferences(globalReferences, state.allNumericIDs);
+      return update(state, {references: {$set: newReferences}});
+    });
+  };
+
+  const onNumericIDsUpload = () => {
+    const globalNumericIDs = getGlobalNumericIDs();
+    setNumericIDs(() => globalNumericIDs);
+  };
   
   return (
     <div className="grid grid-cols-2 gap-2 my-2 uneven-columns">
@@ -275,22 +293,14 @@ export function DictionaryViewer({entries, setDictionary, initialEnglishTranslat
               const newReferences = aggregateReferences(state.references, state.allNumericIDs);
               return update(state, {references: {$set: newReferences}});
             });
-          }}/>
-          <EnglishTranslationsUploader onUpload={() => {
-            const globalEnglishTranslations = getGlobalEnglishTranslations();
-            setEnglishTranslations(globalEnglishTranslations);
-          }}/>
-          <ReferencesUploader onUpload={() => {
-            const globalReferences = getGlobalReferences();
-            setState(state => {
-              const newReferences = aggregateReferences(globalReferences, state.allNumericIDs);
-              return update(state, {references: {$set: newReferences}});
-            });
-          }}/>
-          <NumericIDsUploader onUpload={() => {
-            const globalNumericIDs = getGlobalNumericIDs();
-            setNumericIDs(() => globalNumericIDs);
-          }}/>
+          }}
+            onEnglishTranslationsUpload={onEnglishTranslationsUpload}
+            onReferencesUpload={onReferencesUpload}
+            onNumericIDsUpload={onNumericIDsUpload}
+          />
+          <EnglishTranslationsUploader onUpload={onEnglishTranslationsUpload}/>
+          <ReferencesUploader onUpload={onReferencesUpload}/>
+          <NumericIDsUploader onUpload={onNumericIDsUpload}/>
           <CorpusUploader onUpload={() => {
             // do nothing
           }}/>
