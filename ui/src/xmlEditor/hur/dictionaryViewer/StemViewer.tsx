@@ -105,6 +105,13 @@ export function modifyTranslation(value: string) {
   return setTranslation;
 }
 
+export function modifyPartOfSpeech(value: string) {
+  const setPartOfSpeech = (morphologicalAnalysis: MorphologicalAnalysis) => {
+    return update(morphologicalAnalysis, { paradigmClass: { $set: value } });
+  };
+  return setPartOfSpeech;
+}
+
 export function handleSegmentationInput(entries: Entry[], index: number, value: string): Entry[] {
   const newEntries = update(entries,
     { [index]: { morphologicalAnalysis: { referenceWord: { $set: value } } } }
@@ -287,7 +294,9 @@ export function modifyGlobalPartOfSpeech(dictionary: Dictionary, initialEntries:
 type StemViewerState = {
   stemForm: string;
   translation: string;
+  pos: string;
   entries: Entry[];
+  modified: boolean;
 }
 
 export function StemViewer({index, stem, initialEntries, setDictionary, initialUnfolded,
@@ -303,11 +312,13 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
   const initialState: StemViewerState = {
     stemForm: stem.form,
     translation: stem.translation,
-    entries: initialEntries
+    pos: stem.pos,
+    entries: initialEntries,
+    modified: false,
   };
   const [state, setState] = useState(initialState);
-  const { stemForm, translation, entries } = state;
-  const partOfSpeech = stem.pos;
+  const { stemForm, translation, entries, modified } = state;
+  const partOfSpeech = state.pos;
   
   const isCorrect = entries.every(entry => 
     getMorphTags(entry.morphologicalAnalysis).every(morphTag =>
@@ -336,7 +347,9 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
           onFormChange={(value: string) => {
             setState(update(state,
               { stemForm: { $set: value },
-                entries: { $set: modifyLocalEntries(entries, modifyStem(value)) } }
+                entries: { $set: modifyLocalEntries(entries, modifyStem(value)) },
+                modified: { $set: true },
+              }
             ));
           }}
           onFormBlur={(value: string) => {
@@ -348,30 +361,34 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
           onTranslationChange={(value: string) => {
             setState(update(state,
               { translation: { $set: value },
-                entries: { $set: modifyLocalEntries(entries, modifyTranslation(value)) } }
+                entries: { $set: modifyLocalEntries(entries, modifyTranslation(value)) },
+                modified: { $set: true },
+              }
             ));
           }}
           onTranslationBlur={(value: string) => {
             if (value !== stem.translation) {
               changeTranslation(stemForm, partOfSpeech, stem.translation, value);
-              setDictionary((dictionary: Dictionary) => {
-                return modifyGlobalEntries(dictionary, entries);
-              });
               updateKeys(stemForm, partOfSpeech, value);
             }
           }}
           onPartOfSpeechChange={(value: string) => {
+            setState(update(state,
+              { pos: { $set: value },
+                entries: { $set: modifyLocalEntries(entries, modifyPartOfSpeech(value)) },
+                modified: { $set: true },
+              }
+            ));
             changePos(stemForm, stem.pos, value, translation);
-            setDictionary((dictionary: Dictionary) => {
-              return modifyGlobalPartOfSpeech(dictionary, initialEntries, value);
-            });
             updateKeys(stemForm, value, translation);
           }}
           applyChanges={() => {
             setDictionary((dictionary: Dictionary) => {
               return modifyGlobalEntries(dictionary, entries);
             });
+            setState(update(state, { modified: { $set: true } }));
           }}
+          applyButtonActive={modified}
           englishTranslation={englishTranslation}
           onEnglishTranslationBlur={onEnglishTranslationBlur}
           reference={reference}
