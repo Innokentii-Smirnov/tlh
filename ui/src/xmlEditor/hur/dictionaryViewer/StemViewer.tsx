@@ -342,9 +342,6 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
           onFormBlur={(value: string) => {
             if (value !== stem.form) {
               changeStem(stem.form, value, partOfSpeech, translation);
-              setDictionary((dictionary: Dictionary) => {
-                return modifyGlobalEntries(dictionary, entries);
-              });
               updateKeys(value, partOfSpeech, translation);
             }
           }}        
@@ -369,6 +366,11 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
               return modifyGlobalPartOfSpeech(dictionary, initialEntries, value);
             });
             updateKeys(stemForm, value, translation);
+          }}
+          applyChanges={() => {
+            setDictionary((dictionary: Dictionary) => {
+              return modifyGlobalEntries(dictionary, entries);
+            });
           }}
           englishTranslation={englishTranslation}
           onEnglishTranslationBlur={onEnglishTranslationBlur}

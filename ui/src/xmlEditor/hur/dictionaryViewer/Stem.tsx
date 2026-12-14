@@ -17,6 +17,7 @@ interface IProps {
   onEnglishTranslationBlur: (translation: string) => void;
   onReferenceBlur: (reference: string) => void;
   onPartOfSpeechChange: (value: string) => void;
+  applyChanges?: () => void;
 }
 
 export function StemElement({index, form, translation, englishTranslation, pos,
@@ -27,7 +28,8 @@ export function StemElement({index, form, translation, englishTranslation, pos,
                              onTranslationChange, onTranslationBlur,
                              onEnglishTranslationBlur,
                              onReferenceBlur,
-                             onPartOfSpeechChange}: IProps): JSX.Element {
+                             onPartOfSpeechChange,
+                             applyChanges}: IProps): JSX.Element {
   
   return (
     <div className="flex flex-row">
@@ -58,6 +60,8 @@ export function StemElement({index, form, translation, englishTranslation, pos,
       </div>
       <button onClick={handleClick}
               className="p-2 border-y border-r border-slate-500 unfold-button">&#8744;</button>
+      <button onClick={() => applyChanges?.()}
+              className="p-2 border-y border-r border-slate-500 unfold-button">A</button>
     </div>
   );
 }
