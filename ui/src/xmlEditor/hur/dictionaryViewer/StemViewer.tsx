@@ -355,7 +355,6 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
           onFormBlur={(value: string) => {
             if (value !== stem.form) {
               changeStem(stem.form, value, partOfSpeech, translation);
-              updateKeys(value, partOfSpeech, translation);
             }
           }}        
           onTranslationChange={(value: string) => {
@@ -369,7 +368,6 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
           onTranslationBlur={(value: string) => {
             if (value !== stem.translation) {
               changeTranslation(stemForm, partOfSpeech, stem.translation, value);
-              updateKeys(stemForm, partOfSpeech, value);
             }
           }}
           onPartOfSpeechChange={(value: string) => {
@@ -380,12 +378,12 @@ export function StemViewer({index, stem, initialEntries, setDictionary, initialU
               }
             ));
             changePos(stemForm, stem.pos, value, translation);
-            updateKeys(stemForm, value, translation);
           }}
           applyChanges={() => {
             setDictionary((dictionary: Dictionary) => {
               return modifyGlobalEntries(dictionary, entries);
             });
+            updateKeys(stemForm, partOfSpeech, translation);
             setState(update(state, { modified: { $set: true } }));
           }}
           applyButtonActive={modified}
