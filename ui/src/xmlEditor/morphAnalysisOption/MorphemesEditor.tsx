@@ -7,6 +7,7 @@ import { TranslationInput } from '../hur/translations/TranslationInput';
 import { GrammaticalGlossInput } from '../hur/autoglossing/GrammaticalGlossInput';
 import { removePotentiallyImproperSuffix } from '../hur/common/auxiliary';
 import { restoreLeftBoundary } from '../hur/common/morphTag';
+import { unknownMeaningSymbol } from '../hur/common/symbols';
 
 const minimalInputSize = 5;
 
@@ -21,7 +22,7 @@ interface IProps {
 
 const absolutiveGloss = '.ABS';
 
-const stemFragmentGloss = '?';
+const stemFragmentGloss = unknownMeaningSymbol;
 
 const kindToBoundary: { [key: string]: string } = {
   'stem': prestemBoundary,
